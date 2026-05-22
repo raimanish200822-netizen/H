@@ -1,0 +1,106 @@
+/* Brutalist Animation Core Architecture Style Sheets */
+
+:root {
+    --ncs-orange: #FF7A00;
+    --ncs-green: #00A63E;
+}
+
+* { font-variant-numeric: tabular-nums; }
+html { background: #ffffff; }
+body { font-family: 'Poppins', system-ui, sans-serif; }
+
+.bg-ncs-orange { background-color: var(--ncs-orange); }
+.bg-ncs-green { background-color: var(--ncs-green); }
+.text-ncs-orange { color: var(--ncs-orange); }
+.text-ncs-green { color: var(--ncs-green); }
+
+/* Solid Shadow Parameters */
+.shadow-brutal { box-shadow: 6px 6px 0px #000000; }
+.shadow-brutal-sm { box-shadow: 4px 4px 0px #000000; }
+.shadow-brutal-orange { box-shadow: 6px 6px 0px var(--ncs-orange); }
+
+/* Poster Grain noise texture filter */
+.noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ADVANCED ANIMATION 1: Infinite Marquee Text Movement Loop */
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+.marquee-track {
+    animation: marquee 22s linear infinite;
+}
+.marquee-track:hover {
+    animation-play-state: paused; /* Hover on pause like premium grids */
+}
+
+/* ADVANCED ANIMATION 2: Curved Poster Waves Ambient Floating */
+@keyframes waveFloating {
+    0%, 100% { transform: translate(-50%, -2%); }
+    50% { transform: translate(-50%, 2%); }
+}
+.animate-floating-slow {
+    animation: waveFloating 7s ease-in-out infinite;
+}
+
+/* ADVANCED ANIMATION 3: Premium Glitch Scale text on load */
+@keyframes brutalScaleIn {
+    0% { transform: translateY(35px) scale(0.96); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.fade-up { opacity: 0; }
+.fade-up.in { animation: brutalScaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Interactive Link Lines Hovers */
+.nav-interactive-link {
+    position: relative;
+    padding-bottom: 2px;
+}
+.nav-interactive-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--ncs-orange);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-interactive-link:hover::after {
+    width: 100%;
+}
+
+/* Mechanical Click Action Controls */
+.btn-press:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px #000000 !important;
+}
+
+/* Interactive Floating Cards Tilting Profiles */
+.advanced-interactive-card {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.advanced-interactive-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 12px 12px 0px #000000;
+}
+
+/* Input Focus Glow states */
+.input-brutal-focus:focus {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px #000000;
+}
+
+/* Stats Hover Counter Pulses */
+.metric-hover-pulse:hover {
+    transform: scale(1.03);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
